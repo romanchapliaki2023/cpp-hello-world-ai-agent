@@ -22,3 +22,13 @@
 - CMake збірка завершилася успішно: 14 цілей побудовано.
 - CTest: `1/1 Test #1: hello_test ... Passed`.
 - Виконавчий файл `build/hello.exe` вивів `Hello, World!`.
+
+## Виправлення нативного MSVC
+- Виявлено неповний набор бібліотек SDK `10.0.22621.0` для x64:
+  відсутній `ucrt.lib`.
+- Нативний Visual C++ Compiler `19.44.35230.0` успішно активовано
+  через `vcvars64.bat`.
+- Для локальної збірки обрано повний SDK `10.0.20348.0`.
+- Clean rebuild через MSVC завершився успішно.
+- CTest: `1/1 Test #1: hello_test ... Passed`.
+- Виконавчий файл `build\Release\hello.exe` вивів `Hello, World!`.
