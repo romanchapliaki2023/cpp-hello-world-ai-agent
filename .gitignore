@@ -21,3 +21,4 @@ cmake-build-*/
 .env
 .env.*
 secrets/
+task1.pdf

@@ -16,3 +16,9 @@
 - Тест названо `HelloWorldTest.BasicAddition`.
 - `build/` додано до `.gitignore`.
 - CI охоплює три цільові операційні системи.
+
+## Локальний результат перевірки
+- CMake 4.4.4 успішно конфігуровано для Clang 23.1.7 у режимі Ninja.
+- CMake збірка завершилася успішно: 14 цілей побудовано.
+- CTest: `1/1 Test #1: hello_test ... Passed`.
+- Виконавчий файл `build/hello.exe` вивів `Hello, World!`.
