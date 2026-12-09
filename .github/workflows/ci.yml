@@ -1,0 +1,41 @@
+name: C++ CI
+
+on:
+  push:
+    branches:
+      - develop
+      - master
+      - "feature/**"
+  pull_request:
+    branches:
+      - develop
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build and test
+        shell: bash
+        run: |
+          if [[ "${{ runner.os }}" == "Windows" ]]; then
+            cmd.exe /d /c ci.bat
+          else
+            chmod +x ci.sh
+            ./ci.sh
+          fi
