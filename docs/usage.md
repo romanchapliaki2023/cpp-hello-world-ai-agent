@@ -31,6 +31,10 @@ Read .github/agents/build-engineer.agent.md and execute
 ci.bat
 ```
 
+Скрипт автоматично активує локальні Visual Studio Build Tools, якщо вони
+встановлені в `D:\VisualStudioBuildTools`. При наявності повного SDK
+`10.0.20348.0` скрипт вибирає сумісні бібліотеки UCRT для native MSVC-збірки.
+
 ### Linux/macOS
 
 ```sh
